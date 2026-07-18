@@ -42,8 +42,11 @@ FRONTEND_DIR = REPO_ROOT / "frontend"
 
 VENV_PY = BACKEND_DIR / ".venv" / "Scripts" / "python.exe"
 STT_BRIDGE_EXE = STT_BRIDGE_DIR / "target" / "release" / "stt-bridge.exe"
-PARAKEET_MODEL_DIR = STT_BRIDGE_DIR / "models" / "parakeet-tdt-0.6b-v3-int8"
-PARAKEET_TARBALL_URL = "https://blob.handy.computer/parakeet-v3-int8.tar.gz"
+# v2 (English-only), not v3 (multilingual): switched after live testing showed v2
+# is measurably more accurate for our English-only command grammar. Keep this in
+# sync with backend/config.py's STT_MODEL_DIR — they must point at the same model.
+PARAKEET_MODEL_DIR = STT_BRIDGE_DIR / "models" / "parakeet-tdt-0.6b-v2-int8"
+PARAKEET_TARBALL_URL = "https://blob.handy.computer/parakeet-v2-int8.tar.gz"
 VOSK_MODEL_DIR = BACKEND_DIR / "models" / "vosk-model-small-en-us-0.15"
 VOSK_ZIP_URL = "https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip"
 
@@ -128,7 +131,7 @@ def step_parakeet_model(log) -> bool:
     if PARAKEET_MODEL_DIR.exists():
         log("Parakeet STT model already present.")
         return True
-    tarball = STT_BRIDGE_DIR / "models" / "parakeet-v3-int8.tar.gz"
+    tarball = STT_BRIDGE_DIR / "models" / "parakeet-v2-int8.tar.gz"
     if not _download(PARAKEET_TARBALL_URL, tarball, log):
         return False
     log("Extracting Parakeet model (~600MB, this takes a moment)...")

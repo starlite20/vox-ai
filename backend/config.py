@@ -12,7 +12,10 @@ from pathlib import Path
 BACKEND_DIR = Path(__file__).resolve().parent
 REPO_ROOT = BACKEND_DIR.parent
 STT_BRIDGE_EXE = REPO_ROOT / "stt-bridge" / "target" / "release" / "stt-bridge.exe"
-STT_MODEL_DIR = REPO_ROOT / "stt-bridge" / "models" / "parakeet-tdt-0.6b-v3-int8"
+# v2 (English-only) instead of v3 (multilingual): v3 spreads model capacity across
+# many languages, v2 is English-focused and measured more accurate for our
+# English-only command grammar. Same file layout, drop-in swap.
+STT_MODEL_DIR = REPO_ROOT / "stt-bridge" / "models" / "parakeet-tdt-0.6b-v2-int8"
 VOSK_MODEL_DIR = BACKEND_DIR / "models" / "vosk-model-small-en-us-0.15"
 
 # --- Audio -------------------------------------------------------------------
@@ -23,14 +26,21 @@ CHUNK = 1024                  # frames per PyAudio read (~64 ms at 16 kHz)
 # Voice-activity segmentation. dB here is 20*log10(rms) of int16 samples (digital
 # dBFS), which tops out around ~90 only at hard full-scale clipping — it is NOT the
 # same scale as acoustic SPL (what docs/prd.md's "75/90 dB" table actually means).
-# Calibrated against a real mic: normal speech on this hardware peaks ~43-57 dBFS,
+# Calibrated against a real mic: direct speech on this hardware peaks ~43-57 dBFS,
 # ambient/pause dips to ~6-20 dBFS. The original 60/55 defaults sat ABOVE normal
 # speech peaks, so the entry gate never opened and no utterance was ever captured
 # (wake word still worked because Vosk has its own independent speech detector).
-# All four remain env-overridable for different mics/rooms.
-VAD_START_DB = float(os.environ.get("VOX_VAD_START_DB", 45.0))
-VAD_SILENCE_DB = float(os.environ.get("VOX_VAD_SILENCE_DB", 32.0))
-VAD_HANG_MS = 600              # trailing silence that ends an utterance
+# 45/32 fixed that but was also low enough to pick up nearby room conversation in
+# a noisy space (built-in laptop mic, no directionality/noise gate) — raised the
+# start gate toward the top of the measured direct-speech range so quieter
+# background chatter is less likely to cross it, and shortened the hang time so a
+# captured utterance closes quickly instead of bleeding into the next voice.
+# This is a same-room amplitude-only compromise, not true speaker isolation — if
+# background noise pickup persists, the room/mic setup is likely the limiting
+# factor, not these numbers. All four remain env-overridable for different setups.
+VAD_START_DB = float(os.environ.get("VOX_VAD_START_DB", 52.0))
+VAD_SILENCE_DB = float(os.environ.get("VOX_VAD_SILENCE_DB", 35.0))
+VAD_HANG_MS = int(os.environ.get("VOX_VAD_HANG_MS", 400))  # trailing silence that ends an utterance
 VAD_MIN_MS = 200               # ignore blips shorter than this
 VAD_MAX_MS = 6000              # hard cap on a single utterance
 
