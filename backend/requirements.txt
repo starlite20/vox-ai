@@ -1,0 +1,8 @@
+# vox.ai backend — Python 3.12 (NOT 3.14: pyaudio/vosk wheels lag).
+# STT itself is a separate Rust process (stt-bridge), so no torch/nemo here.
+pyaudio>=0.2.14
+pyautogui>=0.9.54
+websockets>=16.0
+requests>=2.32
+numpy>=2.0
+vosk>=0.3.45          # Priority 4 wake-word keyword spotting

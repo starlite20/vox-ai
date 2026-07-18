@@ -1,2 +1,33 @@
 CLAUDE.md
 .claude
+
+# --- Python backend ---
+backend/.venv/
+__pycache__/
+*.pyc
+.env
+
+# --- Rust stt-bridge ---
+stt-bridge/target/
+
+# --- Models & large binaries (downloaded by bootstrapper, never committed) ---
+stt-bridge/models/
+*.onnx
+*.tar.gz
+*.zip
+vosk-model*/
+backend/models/
+
+# --- Frontend ---
+frontend/node_modules/
+frontend/dist/
+frontend/out/
+
+# --- Bootstrapper (PyInstaller build artifacts) ---
+bootstrapper/build/
+bootstrapper/__pycache__/
+bootstrapper/vox_deploy.exe
+bootstrapper/*.spec
+
+# --- Misc ---
+*.log

@@ -1,0 +1,15 @@
+[package]
+name = "stt-bridge"
+version = "0.1.0"
+edition = "2021"
+description = "vox.ai STT bridge: transcribe-rs (Parakeet int8 ONNX) CLI, WAV in -> JSON text out"
+
+# CPU-only by design. Do NOT enable ort-accel / ort-cuda / ort-directml features:
+# the demo hardware has no GPU, per the project's hard constraints.
+[dependencies]
+transcribe-rs = { version = "0.3", features = ["onnx"] }
+anyhow = "1"
+serde_json = "1"
+
+[profile.release]
+opt-level = 3

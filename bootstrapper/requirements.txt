@@ -1,0 +1,3 @@
+# Only PyInstaller is needed to package deploy.py — everything else it drives
+# (pip, cargo, npm, ollama) is invoked as an external process, not imported.
+pyinstaller>=6.11
