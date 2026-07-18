@@ -26,7 +26,6 @@ frontend/out/
 # --- Bootstrapper (PyInstaller build artifacts) ---
 bootstrapper/build/
 bootstrapper/__pycache__/
-bootstrapper/vox_deploy.exe
 bootstrapper/*.spec
 
 # --- Misc ---

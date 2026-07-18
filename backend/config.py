@@ -23,13 +23,13 @@ CHUNK = 1024                  # frames per PyAudio read (~64 ms at 16 kHz)
 # Voice-activity segmentation. dB here is 20*log10(rms) of int16 samples (digital
 # dBFS), which tops out around ~90 only at hard full-scale clipping — it is NOT the
 # same scale as acoustic SPL (what docs/prd.md's "75/90 dB" table actually means).
-# Normal RMS speech on a laptop mic realistically lands well under that ceiling, so
-# these are placeholder starting points, not calibrated values. All four are
-# env-overridable so they can be tuned in seconds against real mic input at
-# rehearsal: print live `telemetry` dB while speaking normally vs. shouting, then
-# set VOX_VAD_START_DB / VOX_SCREAM_DB / etc. to whatever those actually measure.
-VAD_START_DB = float(os.environ.get("VOX_VAD_START_DB", 60.0))
-VAD_SILENCE_DB = float(os.environ.get("VOX_VAD_SILENCE_DB", 55.0))
+# Calibrated against a real mic: normal speech on this hardware peaks ~43-57 dBFS,
+# ambient/pause dips to ~6-20 dBFS. The original 60/55 defaults sat ABOVE normal
+# speech peaks, so the entry gate never opened and no utterance was ever captured
+# (wake word still worked because Vosk has its own independent speech detector).
+# All four remain env-overridable for different mics/rooms.
+VAD_START_DB = float(os.environ.get("VOX_VAD_START_DB", 45.0))
+VAD_SILENCE_DB = float(os.environ.get("VOX_VAD_SILENCE_DB", 32.0))
 VAD_HANG_MS = 600              # trailing silence that ends an utterance
 VAD_MIN_MS = 200               # ignore blips shorter than this
 VAD_MAX_MS = 6000              # hard cap on a single utterance
