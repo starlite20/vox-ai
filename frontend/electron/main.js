@@ -18,6 +18,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const isDev = !!process.env.VOX_DEV;
 const DEV_SERVER = "http://localhost:5173";
 
+const LOGO_DIR = path.join(__dirname, "..", "..", "logo");
+const APP_ICON_ICO = path.join(LOGO_DIR, "icon.ico"); // Windows taskbar/window icon
+const APP_ICON_PNG = path.join(LOGO_DIR, "icon.png"); // Tray (cross-platform)
+
 let overlayWindow = null;
 let settingsWindow = null;
 let tray = null;
@@ -78,6 +82,7 @@ function createSettingsWindow({ show }) {
     frame: true,
     backgroundColor: "#0A0A0A",
     title: "vox.ai — Enterprise Control Center",
+    icon: APP_ICON_ICO,
     webPreferences: {
       preload: path.join(__dirname, "preload.cjs"),
       contextIsolation: true,
@@ -111,8 +116,7 @@ function createSettingsWindow({ show }) {
 }
 
 function createTray() {
-  // TODO: replace with a real icon asset; Electron requires a valid image path.
-  tray = new Tray(path.join(__dirname, "..", "assets", "tray.png"));
+  tray = new Tray(APP_ICON_PNG);
   tray.setToolTip("vox.ai");
   tray.setContextMenu(
     Menu.buildFromTemplate([

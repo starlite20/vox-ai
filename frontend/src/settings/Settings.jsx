@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useWebSocket } from "../shared/useWebSocket";
+import logoIcon from "../assets/icon.png";
 
 // The "Enterprise Control Center" — an ordinary, focusable, densely technical
 // dashboard, deliberately contrasting the minimalist overlay. Per docs/design.md.
@@ -36,9 +37,12 @@ export default function Settings() {
     <div className="min-h-screen bg-[#0A0A0A] text-white/90 font-sans flex flex-col">
       {/* Section A: Header + Telemetry */}
       <header className="flex items-center justify-between px-8 py-6 border-b border-white/10 bg-[#121212]">
-        <div>
-          <h1 className="text-2xl font-mono font-bold tracking-tight">vox.ai</h1>
-          <p className="text-white/40 text-sm">The Post-Physical Paradigm</p>
+        <div className="flex items-center gap-3">
+          <img src={logoIcon} alt="vox.ai" className="w-10 h-10 rounded-lg" />
+          <div>
+            <h1 className="text-2xl font-mono font-bold tracking-tight">vox.ai</h1>
+            <p className="text-white/40 text-sm">The Post-Physical Paradigm</p>
+          </div>
         </div>
         <div className="flex gap-8 font-mono text-sm">
           <Metric label="VOCAL ENERGY" value={`${db.toFixed(1)} dB`} className={dbColor} />

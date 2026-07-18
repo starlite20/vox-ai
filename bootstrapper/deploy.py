@@ -39,6 +39,7 @@ else:
 BACKEND_DIR = REPO_ROOT / "backend"
 STT_BRIDGE_DIR = REPO_ROOT / "stt-bridge"
 FRONTEND_DIR = REPO_ROOT / "frontend"
+LOGO_ICON_PNG = REPO_ROOT / "logo" / "icon.png"
 
 VENV_PY = BACKEND_DIR / ".venv" / "Scripts" / "python.exe"
 STT_BRIDGE_EXE = STT_BRIDGE_DIR / "target" / "release" / "stt-bridge.exe"
@@ -203,6 +204,15 @@ class BootstrapperUI:
         root.title("vox.ai — Enterprise Bootstrapper")
         root.configure(bg=DARK_BG)
         root.geometry("720x520")
+        try:
+            # Tk 8.6+ PhotoImage reads PNG natively; no .ico conversion needed
+            # for the in-app window icon (that's only required for the .exe's
+            # own file icon, handled separately via PyInstaller's --icon flag).
+            icon_img = tk.PhotoImage(file=str(LOGO_ICON_PNG))
+            root.iconphoto(True, icon_img)
+            self._icon_img = icon_img  # keep a reference; Tk drops GC'd images
+        except Exception:
+            pass  # cosmetic only — never block the bootstrapper on a missing icon
 
         tk.Label(
             root, text="Initializing Post-Physical Paradigm...",
